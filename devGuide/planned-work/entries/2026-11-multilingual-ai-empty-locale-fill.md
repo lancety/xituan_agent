@@ -1,12 +1,12 @@
 # multilingual-ai-empty-locale-fill
 
-Last updated: 2026-11-08
+Last updated: 2026-12-01
 
 ## 摘要
 
 长文本多语言 **空槽 AI 填充**（Markdown / 纯文本）+ 数据块挖洞回填。**high**。
 
-块工具与团购「插入产品描述」已落地；本 entry **只跟踪 AI 编排与 use case**。
+块工具与团购「插入产品描述」已落地；本 entry **只跟踪数据块管线的 AI 编排**。CMS 表单字段空槽翻译（`FORM_MULTILINGUAL_TRANSLATE`）已另落地，不在本 entry 的勾选里。见 [multilingual-ai-assist.md](../../ai/multilingual-ai-assist.md) 的「表单多语言翻译」。
 
 Cursor plan：`d:/projects/xituan_module/.cursor/plans_planned/ai_多语言空槽翻译_a1b2c3d4.plan.md`
 

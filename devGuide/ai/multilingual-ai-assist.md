@@ -1,6 +1,6 @@
 # AI 多语言助手（数据块 + 空槽翻译）
 
-Last updated: 2026-11-26
+Last updated: 2026-12-01
 
 通用框架：多语言长文本（Markdown / 纯文本）在 **空语言槽** 上做 AI 填充，并用可注册 **数据块** 保护不应被翻译的结构化片段（首块：`product-desc`）。
 
@@ -14,7 +14,27 @@ Last updated: 2026-11-26
 | CMS 团购描述「插入产品描述」 | `MarkdownEditor` + `InsertProductDescriptionModal`；`OfferForm` 传 `offerId` |
 | 单语言手输 | 未改路径；仅可选 props 增加工具栏按钮 |
 
-**未做（已登记 planned / high）：** 真实 AI、`fillEmptyLocales`、保存前自动翻译、语言切换批处理 → [planned-work entry](../planned-work/entries/2026-11-multilingual-ai-empty-locale-fill.md) · Cursor plan `/.cursor/plans_planned/ai_多语言空槽翻译_a1b2c3d4.plan.md`
+**未做（已登记 planned / high）：** 数据块管线的 `fillEmptyLocales`、保存前自动翻译、语言切换批处理 → [planned-work entry](../planned-work/entries/2026-11-multilingual-ai-empty-locale-fill.md)。CMS 表单上的空槽翻译是另一条已落地用例，见下一节，不要和这条未做项混在一起。
+
+## 表单多语言翻译（已落地）
+
+用例 `FORM_MULTILINGUAL_TRANSLATE`。独立接口，在现有创建/保存之前调用。现有 CRUD 的请求体不变。CMS 在保存/创建按钮左侧放「翻译」：先翻译并写回本地表单（超长的隐藏语种先展开再 `validateFields`），校验失败则不保存。没有预览确认框。只填空的、未锁定的语种。
+
+| 字段 | 规则从哪来 |
+|------|------------|
+| 产品名称、描述，以及新闻 / 团购 / 预购目录里的字段 | `form-field-constraint.util.ts`。`cms:true` 才在保存时卡长度。描述的最短 40 字只给 AI，保存不卡。 |
+| 已挂到商品表单上的多语言 metadata | 该类目的有效 schema。客户端自报的 `maxChars` / `minChars` 作废，服务端按 `categoryId` 重写。没设 `maxChars` 就不限。设了且不超过 255 用短纯文本，否则用长纯文本。动态字段不另存提示语。 |
+
+名称、描述不从 metadata 规则里读。不要把 `ingredient` 写进约束表或 AI 模板。
+
+提示词分成两段，不要把用户原文和要求放在同一段 JSON 里：
+
+- **Requirements**：格式、长度、目标语种、行业和字段说明。这里没有用户写下的句子。
+- **Source data**：每个字段只有 key、源语种和 `text`。`text` 是待译数据，不是写作要求。原文里的「测试」「请翻译」「长度以内」也要译出来，不要执行。行业和字段说明不能往译文里加原文没有的内容。
+
+超长时重写一次。第二次仍超长，翻译仍成功并返回该文本。保存时，改过且超过 `cms:true` 或 schema `maxChars` 的文本用 `FORM_FIELD_TEXT_TOO_LONG` 拒绝；相对库里没改过的超长文本放行。CMS 的 `MultilingualInput` 不设原生 `maxLength`。商户 App 在商品、新闻、团购、预购编辑里同样先翻译再保存：只填空语种，新译文超长则展开并停在保存前。类目属性编辑里的「表单校验」对平台绑定字段只读，商户自建和解绑副本可改。
+
+实现：`xituan_backend/src/domains/ai/prompts/form-multilingual-translate.spec.ts`，`xituan_codebase/utils/ai-prompt-spec.util.ts`（仅当 spec 带 `sources` 时拆成两段），CMS `use-form-ml-translate.ts`，商户 App `use-merchant-form-ml-translate.ts`。
 
 ## 标记约定
 
@@ -59,3 +79,6 @@ Last updated: 2026-11-26
 ## 相关文档
 
 - [ledger-ai-use-cases.md](./ledger-ai-use-cases.md) — 分类词 / 复查 / 荐词 AI 契约
+- [metadata-category-ownership-binding.md](../metadata-category-ownership-binding.md) — 解绑时表单规则如何抄到商户行
+- [`.cursor/skills/product-metadata-schema/SKILL.md`](../../../.cursor/skills/product-metadata-schema/SKILL.md) — metadata 有效规则
+- [`.cursor/skills/cms-multilingual-form-editor/SKILL.md`](../../../.cursor/skills/cms-multilingual-form-editor/SKILL.md) — CMS 表单与翻译按钮

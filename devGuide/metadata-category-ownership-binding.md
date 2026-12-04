@@ -1,6 +1,6 @@
 # 商户分类归属与平台绑定
 
-Last updated: 2026-11-26
+Last updated: 2026-12-01
 
 现行规则。历史计划里「子类继承同步 `platform_domain_id`」已作废，以本文为准。
 
@@ -94,7 +94,8 @@ Last updated: 2026-11-26
 抄写规则：
 
 - 新行来源为 `FORK_FROM_PLATFORM`。当时 schema 里仍是平台 `RETIRED` / `REPLACED` 的旧 key，来源为 `UNBIND_COPY`，并写入 `platform_attribute_id`。作用域是该分类作为根时的 `MERCHANT_PARENT_CATEGORY`。
-- 已有 `MANUAL`、`OVERLAY`、`UNBIND_COPY` 行不改定义、不改 `origin_tag`。
+- 新行带上当时有效 schema 的表单规则：`required`，以及 `min_chars`、`max_chars`、`pattern`、`min_value`、`max_value`、`step_value`。没填的长度或范围写成空，表示不限制。解绑后这些值在商户行上，商户可以改。
+- 已有 `MANUAL`、`OVERLAY`、`UNBIND_COPY` 行不改定义、不改 `origin_tag`，也不改已写下的表单规则。
 - 不改商品 jsonb 里的值。弃用字段或改商品值走迁移任务，不靠这次抄写。
 - 若该键当时已被弃用，抄出来的显示开关是关的；弃用表记录保持 `ACTIVE`。
 
@@ -146,5 +147,6 @@ CMS 与商户 App 的商户行：
 
 - 历史总框架（其中子类继承领域 id 的句子以本文为准）：[商品_metadata_通用化_70835335.plan.md](./商品_metadata_通用化_70835335.plan.md)
 - 开发约束清单：[`.cursor/skills/metadata-category-inheritance/SKILL.md`](../../.cursor/skills/metadata-category-inheritance/SKILL.md)
-- 弃用与平台退场用词：[`.cursor/skills/product-metadata-schema/SKILL.md`](../../.cursor/skills/product-metadata-schema/SKILL.md)
+- 弃用与平台退场用词，以及表单规则合并：[`.cursor/skills/product-metadata-schema/SKILL.md`](../../.cursor/skills/product-metadata-schema/SKILL.md)
+- 表单翻译怎么把原文和要求拆开：[ai/multilingual-ai-assist.md](./ai/multilingual-ai-assist.md)
 - 该条 post-deploy 已关闭，不再洗历史副本：[post-deploy `metadata-rebind-provenance-batch`](./post-deploy-ledger/entries/2026-09-metadata-rebind-provenance-batch.md)

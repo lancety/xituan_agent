@@ -1,10 +1,12 @@
 # AI 模组
 
-Last updated: 2026-10-24
+Last updated: 2026-12-04
 
-Backend 独立 `domains/ai`，当前 DeepSeek。流水入账相关三个用例：规则翻译、导入复查、规则荐词。
+Backend 独立 `domains/ai`，当前 DeepSeek。商户调用扣额度；流水入账三个用例和表单空槽翻译都走已落地的 `assist` 档。
 
 | 文档 | 说明 |
 |------|------|
-| [ledger-ai-use-cases.md](./ledger-ai-use-cases.md) | AI 契约：HTTP 信封、prompt 五段模板、模型输出四键信封、三个 data |
+| [merchant-ai-usage.md](./merchant-ai-usage.md) | 两池、发放、CMS / 平台页面、赠送、上线一次补发、不做汇兑账 |
+| [merchant-ai-usage-pricing.md](./merchant-ai-usage-pricing.md) | 锁定汇率、充值 0.50 分成、flash / pro 起步人民币单价 |
+| [multilingual-ai-assist.md](./multilingual-ai-assist.md) | 表单多语言翻译（已落地）；数据块与尚未做的保存前自动填充 |
 | [../ledger-intake/README.md](../ledger-intake/README.md) | 流水入账产品与数据流（权威）；AI 只是其中一环 |
