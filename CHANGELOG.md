@@ -1,3 +1,13 @@
+## [4.4.0] - 2026-12-06
+
+### 📚 文档
+
+- docs(devGuide): document merchant AI usage and credit pricing
+- docs(devGuide): record markdown body images and pending variant tags
+- docs(devGuide): describe product description newline as a single line break
+- docs(devGuide): split metadata suppression into platform and merchant switches
+- docs(devGuide): record metadata status labels and close storage-type ledger
+
 ## [4.3.2] - 2026-11-25
 
 ### ✨ 新功能
