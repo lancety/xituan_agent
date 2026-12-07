@@ -22,7 +22,7 @@ Last updated: 2026-12-01
 
 | 字段 | 规则从哪来 |
 |------|------------|
-| 产品名称、描述，以及新闻 / 团购 / 预购目录里的字段 | `form-field-constraint.util.ts`。`cms:true` 才在保存时卡长度。描述的最短 40 字只给 AI，保存不卡。 |
+| 产品名称、描述，以及新闻 / 团购 / 预购目录里的字段 | `form-field-constraint.util.ts`。`cms:true` 才在保存时卡长度。翻译不使用任何最短长度（目录里描述的最短 40 字和 metadata schema 的 `minChars` 都在后端翻译入口去掉），译文长度跟随原文，不扩写。 |
 | 已挂到商品表单上的多语言 metadata | 该类目的有效 schema。客户端自报的 `maxChars` / `minChars` 作废，服务端按 `categoryId` 重写。没设 `maxChars` 就不限。设了且不超过 255 用短纯文本，否则用长纯文本。动态字段不另存提示语。 |
 
 名称、描述不从 metadata 规则里读。不要把 `ingredient` 写进约束表或 AI 模板。
@@ -56,6 +56,16 @@ Last updated: 2026-12-01
 | `sep` | 同行连接符，默认 `: `（需 title 且非 nl） |
 
 **展示：** 编辑源码保留标记；预览 / Site 用 `stripMarkersForDisplay` 去掉注释只留正文（react-markdown 无 rehype-raw 时注释会当纯文本漏出）。
+
+## 表单翻译里的块占位符（已落地，CMS 团购）
+
+「翻译」按钮发给 AI 之前，CMS 用 `aiMlAssistUtil.maskBlocksForAi` 把描述里每个整块（标签 + 正文）换成 `{{B1}}`、`{{B2}}`…，映射（token → 块类型 + attrs）只留在前端。AI 只看到正文和占位符。收到译文后，用 `restoreBlocksFromAi(text, slots, 语种, { productsById })` 把占位符换回完整块，块内产品名和描述取该语种的最佳可用值（`multilingualUtil.getLocalizedText`，目标语种没有就退到其他语种，不会空着）。
+
+- 后端不存映射。`formMlTranslateUtil` 从源文里找 `{{Bn}}`：提示词要求逐个原样保留，译文缺任何一个就按 `form_ml_format:<key>:placeholder` 判无效并重试一次。
+- AI 重复的占位符只还原一次，不认识的占位符删掉，漏掉的占位符补在末尾。
+- 正文只剩占位符时不调 AI，前端直接按语种展开。
+- `useFormMlTranslate` 传 `productDescOfferId`（团购表单传当前 offerId）才会启用；没传时描述照旧原文发送。
+- 商户 App 的翻译 hook 还没接，目前没有插入产品描述入口。
 
 ## 管线（后续）
 
