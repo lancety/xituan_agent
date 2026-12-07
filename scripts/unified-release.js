@@ -542,8 +542,8 @@ class SmartUnifiedReleaseManager {
         // 创建 tag 指向当前 commit（不是独立分支）
         this.exec(`git tag v${newVersion}`, codebaseProject.path);
         
-        // 推送 master 分支和 tags
-        this.exec(`git push origin master --tags`, codebaseProject.path);
+        // 只推 master 和本次 tag（不用 --tags，避免带上本地过期/分叉的旧 tag）
+        this.exec(`git push origin master v${newVersion}`, codebaseProject.path);
         
         console.log(`共享代码库 v${newVersion} 发布完成`);
         
@@ -586,8 +586,8 @@ class SmartUnifiedReleaseManager {
           // 创建 tag 指向当前 commit（不是独立分支）
           this.exec(`git tag v${newVersion}`, project.path);
           
-          // 推送 master 分支和 tags
-          this.exec(`git push origin master --tags`, project.path);
+          // 只推 master 和本次 tag（不用 --tags，避免带上本地过期/分叉的旧 tag）
+          this.exec(`git push origin master v${newVersion}`, project.path);
           
           console.log(`${project.name} v${newVersion} 发布完成${hasChanges ? '' : ' (版本同步)'}`);
         }
@@ -634,8 +634,8 @@ class SmartUnifiedReleaseManager {
           // 创建 tag 指向当前 commit（不是独立分支）
           this.exec(`git tag v${newVersion}`, project.path);
           
-          // 推送 master 分支和 tags
-          this.exec(`git push origin master --tags`, project.path);
+          // 只推 master 和本次 tag（不用 --tags，避免带上本地过期/分叉的旧 tag）
+          this.exec(`git push origin master v${newVersion}`, project.path);
           
           console.log(`${project.name} v${newVersion} 发布完成${hasChanges ? '' : ' (版本同步)'}`);
         }
