@@ -75,7 +75,13 @@ Last updated: 2026-12-01
 
 ### 源语言优先级
 
-显式 `preferredSource` → 商户内容主语言（若有）→ CMS UI 语言 → 商户启用语言序第一个非空 → 平台回退 `zh_cn` → `zh_tw` → `en`
+`pickSourceLocale`（客户端必带 `preferredSource` = CMS UI / 商户 App 偏好语言）：
+
+1. `preferredSource` 有非空文案 → 用它  
+2. 否则在已有文案的语种里按 `epSupportedLanguages` 枚举序取第一个  
+3. 全部为空 → **跳过该字段**（不报缺 `zh_cn`）
+
+不再使用字段 `sourceLocale`，也不再硬回退 `zh_cn` → `zh_tw` → `en`。
 
 ## 扩展新块类型
 
