@@ -1,6 +1,6 @@
 # 商家只读助手
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 CMS 已登录后台里的只读助手。同一套后端工具以后给商家 App 和 MCP 传输层用。商家 App 界面还没做。
 
@@ -26,13 +26,23 @@ CMS 已登录后台里的只读助手。同一套后端工具以后给商家 App
 
 | 方法 | 路径 | 作用 |
 |------|------|------|
-| POST | `/api/admin/ai/assistant/chat` | 一句话。闭集解析后读工具，返回结果卡 |
+| POST | `/api/admin/ai/assistant/chat` | 一句话。闭集解析后读工具，返回结果卡。请求头 `Accept: text/event-stream` 时先推 `cards`，回复写完再推 `reply`，最后 `done`。不带这个头时仍是整段 JSON |
 | POST | `/api/admin/ai/assistant/transcribe` | 音频转文字 |
 | GET / PUT | `/api/admin/ai/assistant/wake` | 当前用户的唤醒词 |
-| GET | `/api/admin/ai/assistant/tools` | MCP `tools/list` 同构清单 |
-| POST | `/api/admin/ai/assistant/tools/call` | `callTool`。参数只接受已经解析好的 id |
+| GET | `/api/admin/ai/assistant/tools` | 和聊天共用的工具清单。形状接近 MCP `tools/list`，但是普通 HTTP，不是 MCP 传输 |
+| POST | `/api/admin/ai/assistant/tools/call` | 同一份 `callAssistantTool`。参数已经是明确的 id 或 `query_records` 筛选 |
 
-`tools/call` 的 body 是 `{ "name", "arguments" }`。`arguments` 里的 id 必须是 uuid。活动还要 `mode`：`OFFER` 或 `PREORDER`。名字、日期不从这里传入，仍走 chat。
+聊天先把名称、日期、「这个」「第二个」解析成明确参数，再调用 `callAssistantTool`。`tools/call` 不负责这层解析。
+
+一次请求最多收下 40 轮。最近 6 轮仍是结构化历史，用来认「第二个」。更早的轮次收成一段不超过 2000 字的笔记交给模型，不能拿来点卡片。商家 App 仍读取整段 JSON。
+
+MCP 传输在 `POST /api/mcp`。发现文档在 `/.well-known/oauth-protected-resource` 和 `/.well-known/oauth-authorization-server`。授权端点把浏览器转到 CMS `/oauth/mcp`，已登录用户确认后签发授权码。访问令牌和刷新令牌用现有 `JWT_SECRET` 签名，受众是 `/api/mcp`，范围是 `assistant_read`。没有第二把钥匙。CMS 登录令牌不能调用 MCP。工具结果带 `display` 和 `data`，不带 `navigation`。
+
+清单里的只读工具：`get_product`、`get_order`、`get_client`、`get_activity`、`get_activity_product_qty`、`get_partner_invoice`、`get_partner_summary`、`list_orders`、`list_recent_activities`（最多 3 条）、`list_activity_products`（最多 20 条）、`query_records`（沿用查询白名单，每页至少 20，含本店客户）。`accept_alias` 会写叫法表，只留在聊天里，不进清单。
+
+客户查询只覆盖本商户的 `user_client_merchants`。可以按昵称找客户，读最近一张订单上的收货人、收货电话和收货地址。不读账户登录手机，不读账户邮箱，不查 `/api/admin/users`。客户姓名不会代替零售、团购、预定这三种订单；没说种类时仍先问。用户用任何语言表示三种都要时，解析结果 `allKinds` 为真，三种各数一张，不靠词表。说了种类后，`list_orders` 可以带这个客户的 `userId`。
+
+`tools/call` 的 body 是 `{ "name", "arguments" }`。返回 `{ results, recordList }`。`results` 是卡片数组。`recordList` 只在 `query_records` 还有下一页时出现，里面是本页查询、`total`、`totalPages`。id 必须是 uuid。`get_activity` 的 `mode` 可省略，省略时先按团购再按预定。`list_orders` 的 `mode` 是零售 `REGULAR`、团购 `OFFER` 或预定 `PREORDER`。带 `modeInstanceId` 时只数那一个活动；不带则数这一种的全部。可带 `statuses`、`paymentStatuses`。聊天里没说种类、也没点明某一个活动时，先问零售、预定活动还是团购活动，不查当前打开的页面。名字和口语日期不从 `tools/call` 传入。
 
 工具返回 `ok`、`data`、`display`、可选 `navigation`。CMS 把 `navigation.screen` 对到现有页面。`activity-orders` 打开该活动订单页并带上状态、付款和商品筛选。
 
