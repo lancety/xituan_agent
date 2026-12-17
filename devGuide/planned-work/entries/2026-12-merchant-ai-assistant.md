@@ -1,10 +1,12 @@
 # merchant-ai-assistant
 
-Last updated: 2026-12-13
+Last updated: 2026-12-17
 
 ## 摘要
 
 先在 CMS 网页做只读 AI 助手，允许麦克风后可按住发语音、前台听唤醒或开流式。商家 App 用同一套后端，排在后面。planned。商户启用语言与套餐语言上限不在本项实施。
+
+能力台账（已做、缺口、建议）：[ai-assistant-support.md](../ai-assistant-support.md)
 
 Cursor plan：`c:/Users/lance/Documents/projects/xituan_module/.cursor/plans_planned/merchant_ai_mcp_7610532e.plan.md`
 

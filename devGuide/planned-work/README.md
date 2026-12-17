@@ -1,6 +1,6 @@
 # Planned Work（规划台账）
 
-Last updated: 2026-11-07
+Last updated: 2026-12-17
 
 > **日常巡检口令：「检查规划」**（或「检查 planned」）  
 > → 打开 [`registry.md`](./registry.md)，看 **活跃** 表中非 `done` / `cancelled` 行。  
@@ -29,6 +29,7 @@ Last updated: 2026-11-07
 |------|------|
 | [`registry.md`](./registry.md) | 巡检入口：todo **简表**（状态 + 关键信息） |
 | [`entries/YYYY-MM-<slug>.md`](./entries/) | **详文**：已知信息 + 两段验收清单 + 触发条件 |
+| [`ai-assistant-support.md`](./ai-assistant-support.md) | 商户 AI 助理能力台账：已做、未做完、计划中、建议。扩展后改这一份 |
 
 ---
 
