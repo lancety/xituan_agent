@@ -80,6 +80,7 @@ JOBS=(
   "openim-unread-email|rate(15 minutes)"
   "subscription-expiration|cron(0 16 * * ? *)"
   "account-deletion-anonymize|cron(0 0,12 * * ? *)"
+  "ai-fx-rate|cron(30 16 * * ? *)"
 )
 
 for entry in "${JOBS[@]}"; do

@@ -1,10 +1,10 @@
 # 商户 AI 额度
 
-Last updated: 2026-12-04
+Last updated: 2026-12-20
 
 商户调用按平台价目扣人民币额度。商户只看百分比和 token，不看额度个数、人民币、汇率或单价。单价、汇率和充值比例见 [merchant-ai-usage-pricing.md](./merchant-ai-usage-pricing.md)。
 
-这次做在 CMS 和平台管理后台。商户 App 不做用量和购买。
+CMS、商家 App 和平台管理后台都能看用量。CMS 加购走 Stripe 和 OmiPay。商家 App 在 Android 走 Stripe 或 OmiPay，在 iOS 走 Apple 内购消耗型商品。平台后台做赠送和充值记录。
 
 ## 两池
 
@@ -40,9 +40,11 @@ Last updated: 2026-12-04
 
 ## 加量
 
-面额固定 A$20、A$50、A$100。走现有 Stripe 和 OmiPay 一次性收款，不走商店内购，也不延长会员。没有有效会员也可以买。CMS 订阅页先选金额，再选卡或微信/支付宝。
+面额固定 A$20、A$50、A$100。不延长会员。没有有效会员也可以买。CMS 订阅页先选金额，再选卡或微信/支付宝。商家 App 订阅页也可以加购：Android 选卡或微信/支付宝，iOS 走 Apple 内购。
 
-CMS 订阅页有四个页签：默认「用量使用情况」放会员已用百分比、本期累计 token，以及加量已用百分比；「加量已用」列出每笔到期日和该笔已用百分比，过期不显示；「近期调用」列出每次调用的时间、输入、输出、合计 token；「充值」只列真实支付（时间、金额、渠道、状态）。赠送计入加量已用百分比，不出现在 CMS 支付历史。
+CMS 订阅页上方「AI 用量」放「套餐包含用量」已用百分比、本期累计 token，以及「加购用量」已用百分比。进度条按已扣额度算，助手转写有扣费时会算进去。旁边的累计 token 只加模型 token，不含转写秒数。下面三个页签：「近期调用」列出时间、用途、来源；模型行显示输入、输出、合计 token，转写行 token 列空着，改显示计费时长。「加购用量状态」列出每笔到期日和该笔已用百分比，过期不显示。「加购历史」只列真实支付（时间、金额、渠道、状态）。赠送计入加购已用百分比，不出现在 CMS 支付历史。加购按钮打开金额和支付方式。
+
+商家 App 订阅页显示同样的套餐包含用量和加购进度，可购买加量。近期调用目前只显示时间、来源和 token，转写行会看成 0 token，还没有用途和时长。
 
 ## 平台赠送和充值记录
 
@@ -50,7 +52,7 @@ CMS 订阅页有四个页签：默认「用量使用情况」放会员已用百�
 
 「用量充值记录」是平台菜单里的独立页，不放在系统设定的商户 AI 里。可按赠送 / 支付筛选，可按商户名称或代码搜索。服务端分页，每页 10、20、50，桌面表格、窄屏卡片。列表不设 200 笔上限。
 
-系统设定里的商户 AI 只保留单价、汇率、充值比例、档位和高峰时段。
+系统设定里的商户 AI 保留汇率、充值比例、模型卡、低中高档、助手绑定、转写美元单价和各模型自己的高峰窗口。
 
 ## 上线补一次
 
@@ -70,7 +72,7 @@ npm run migrate:script:data-repair
 |----|------|
 | `merchant.ai_credit_lots` | 会员附带、付费加量、赠送 |
 | `merchant.ai_credit_payments` | 加量支付。和会员支付分开，避免一次性收款被当成续费 |
-| `merchant.ai_usage_entries` | 一次成功调用一行。失败且抛错的不记 |
+| `merchant.ai_usage_entries` | 一次成功调用一行。失败且抛错的不记。转写行带 `billed_audio_seconds`，token 为 0 |
 | `merchant.ai_usage_allocations` | 这一行扣到了哪些额度笔 |
 | `merchant.ai_usage_daily` | 超过 3 个月的流水按商户时区汇总后删除明细。日表留 12 个月。`usage_date` 是 PostgreSQL `date` |
 
@@ -85,5 +87,6 @@ npm run migrate:script:data-repair
 ## 相关文档
 
 - [merchant-ai-usage-pricing.md](./merchant-ai-usage-pricing.md)
+- [merchant-assistant-read-tools.md](./merchant-assistant-read-tools.md)
 - [ledger-ai-use-cases.md](./ledger-ai-use-cases.md)
 - [multilingual-ai-assist.md](./multilingual-ai-assist.md)
