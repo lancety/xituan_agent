@@ -80,6 +80,7 @@ JOBS=(
   "openim-unread-email|rate(15 minutes)"
   "subscription-expiration|cron(0 16 * * ? *)"
   "account-deletion-anonymize|cron(0 0,12 * * ? *)"
+  "ai-usage-archive|cron(20 3 * * ? *)"
   "ai-fx-rate|cron(30 16 * * ? *)"
 )
 

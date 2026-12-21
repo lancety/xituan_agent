@@ -1,6 +1,6 @@
 # Backend 统一定时任务（Internal Cron）
 
-Last updated: 2026-11-10
+Last updated: 2026-12-20
 
 ## 目标
 
@@ -81,6 +81,7 @@ Redis SET NX+TTL 可作为后续加速层；**失败或未配置时回落 DB**�
 | `subscription-expiration` | `SubscriptionExpirationCronService` | daily |
 | `openim-unread-email` | `OpenimUnreadEmailCronService` | ~15 min |
 | `account-deletion-anonymize` | `AccountDeletionService.anonymizeDueAccounts` | UTC 00:00 / 12:00；申请时 `due_at` 对齐到满 7 天后下一槽 |
+| `ai-usage-archive` | `aiCreditService.archiveOldUsage` | 每天 UTC 03:20；超过 3 个月的用量明细汇总进日表后删除，日表留 12 个月 |
 | `ai-fx-rate` | `aiFxRateService.refreshAudCny` | 每天 UTC 16:30；平台打开自动更新时，用 Frankfurter 取 ECB 的 AUD/CNY 写入平台 AI 设置 |
 
 production：各 job 一条 EB Rule + API Destination。dev/demo：进程内按原频率 HTTP 自调。
