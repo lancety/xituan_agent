@@ -1,3 +1,90 @@
+## [4.5.0] - 2026-12-23
+
+### ✨ 新功能
+
+- docs: Android Play optional hardware uses-feature strategy
+
+### 🐛 修复
+
+- docs: note the merchant iOS CDPDebugAPI launch crash
+- docs(devGuide): add ledger intake, merchant currency, and S3 private prefix guides
+
+### 📚 文档
+
+- docs(cron): add ai-usage-archive EventBridge job
+- docs(ai): align assistant, usage and planned-work notes with current code
+- docs(planned-work): align merchant AI vocab and shop-language rules
+- docs(ai): merchant assistant read tools and support notes
+- docs(devGuide): merchant assistant MCP, customer queries and order-kind tools
+- docs: merchant AI assistant read tools guide, planned-work entries and research notes
+- docs(ai): document preferredSource-first form-ml source selection
+- docs(devGuide): update multilingual AI assist guide
+- docs(devGuide): document merchant AI usage and credit pricing
+- docs(devGuide): record markdown body images and pending variant tags
+- docs(devGuide): describe product description newline as a single line break
+- docs(devGuide): split metadata suppression into platform and merchant switches
+- docs(devGuide): record metadata status labels and close storage-type ledger
+- docs(devGuide): mark storageDays dual-write as stopped
+- docs(devGuide): record category deprecate rules and simplify the post-deploy registry
+- docs(devGuide): merchant preview opens the customer app or the site page
+- docs(devGuide): metadata binding clocks, order-activity cleanup, wechat bootstrap
+- docs(devGuide): share-aspect normalize backfill and lambda soft-skip
+- docs(devGuide): update platform store IAP subscription guide
+- docs(devGuide): add platform store IAP subscription guide
+- docs: Apple IAP Connect checklist and planned-work progress
+- docs(devGuide): inventory lock/refund/restock and archive post-deploy entry
+- docs(devGuide): archive four post-deploy phase N cleanups
+- docs: sync cart/home design tokens and account-link post-deploy notes
+- docs(devDesign): lock order-mode themes and brand cyan light/dark rules
+- docs(devGuide): mark WeChat OpenIM attachment direct-upload done
+- docs(devGuide): planned work and notification docs updates
+- docs(devGuide): mark OpenIM customer/merchant app direct-upload progress
+- docs(devGuide): mark OpenIM CMS/Site direct-upload progress and post-deploy entries
+- docs(devGuide): note CMS print-temp direct-upload progress
+- docs: update direct-upload CMS progress notes
+- docs: sync planned-work and related agent docs
+- docs: Site direct-upload no-wait + original thumb fallback
+- docs: mark WeChat customer note/avatar direct-upload done
+- docs(devGuide): direct-upload inventory, complete dual-mode, orphan TTL
+- docs(devGuide): update catalog image direct-upload notes
+- docs: sync planned-work and agent notes
+- docs: sync agent docs and planned-work updates
+- docs: account deletion planned-work, cron EB, and AusPost sign-off captures
+- docs(auspost): add MPB Tech Sign Off pack and update planned-work
+- docs(devGuide): note delivery exception and track sync plan outcomes
+- docs(delivery): note local label-created track seed on book
+- docs(cron): EventBridge setup and track poll planned-work done
+- docs: merchant App post-login WeChat bind planned-work done
+- docs(post-deploy): archive contact-name, refund dual-write, shipping refund
+- docs: close PII post-deploy; plan delivery phone mask
+- docs(devGuide): barcode unbind gate and usage audit
+- docs(devGuide): multilingual AI assist and planned-work entry
+- docs(planned-work): app update check UX and archive release flow
+- docs(post-deploy): register platform metadata CMS/site/print visibility drop
+- docs(post-deploy): register orders reorder preorder retire ledger
+- docs(planned-work): register November deferred work entries
+- docs: GST cutover, ledger intake, and partner summary payment notes
+- docs(fees): add Stripe/Omipay fee accounting notes
+- docs: update agent docs for ledger and GST work
+- docs(ledger): order date-amount match uses createdAt and cash/transfer
+- docs(ledger): expense supplier name bind and clear-bind UI
+- docs(ledger): date-amount match triggers after classify
+- docs(devGuide): rematch only pending-review rows and keep organize on the current filter
+- docs(ai): demo workflow has DeepSeek slot but secret is unset
+- docs(ai): production injects DeepSeek key; demo has no trial AI
+- docs(devGuide): document ledger FX UI invert vs stored rate
+- docs(devGuide): platform feedback and chat report updates
+- docs(devGuide): add OpenIM chat report and block design
+- docs(devGuide): catalog image direct upload and payment guide updates
+- docs(devGuide): openim offline push and planned-work updates
+- docs: note AASA Team ID FHUTTYDPQ8 for customer applinks
+
+### 🔧 构建/配置
+
+- chore(scripts): update unified-release script
+- chore(release): sync package-lock root version on version bump
+- chore(html): add image batch resize crop tool
+
 ## [4.4.0] - 2026-12-06
 
 ### 📚 文档
