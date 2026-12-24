@@ -9,6 +9,10 @@
     {
       "sid": "DenyCloudFrontGetLedgerIntake",
       "resourceSuffix": "merchant/*/ledger-intake/*"
+    },
+    {
+      "sid": "DenyCloudFrontGetPdfJobSnapshot",
+      "resourceSuffix": "merchant/*/jobs/pdf/*"
     }
   ]
 }

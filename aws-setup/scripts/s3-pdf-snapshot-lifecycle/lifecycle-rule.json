@@ -1,0 +1,13 @@
+{
+  "ID": "xituan-pdf-snapshot-expire-14d",
+  "Status": "Enabled",
+  "Filter": {
+    "Tag": {
+      "Key": "xt-pdf-job",
+      "Value": "snapshot"
+    }
+  },
+  "Expiration": {
+    "Days": 14
+  }
+}

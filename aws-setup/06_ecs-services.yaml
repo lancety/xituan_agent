@@ -306,6 +306,12 @@ Resources:
                   - sqs:GetQueueUrl
                   - sqs:GetQueueAttributes
                 Resource: !Sub 'arn:aws:sqs:${AWS::Region}:${AWS::AccountId}:xituan-expense-receipt-ocr-${Environment}'
+              # PDF jobs (10_pdf_jobs): production SYNC_INVOKE only; no PDF SQS
+              - Sid: PdfLambdaSyncInvoke
+                Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:xituan-pdf-${Environment}'
         # Device push: OpenIM beforeOfflinePush → SNS platform apps (FCM + APNS)
         - PolicyName: device-push-sns-fcm
           PolicyDocument:

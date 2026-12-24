@@ -1,6 +1,6 @@
 # S3 桶访问模型与私有前缀
 
-Last updated: 2026-11-09
+Last updated: 2026-12-24
 
 Skill checklist：`.cursor/skills/s3-bucket-access/SKILL.md`。直传 PUT 主机与三步协议仍以 [S3 直传约定](../../.cursor/skills/s3-direct-upload/reference.md) 为准。本文管 **对象谁能 GET**、桶策略怎么改、以及私有前缀登记，避免以后 S3/CDN 改动漏掉「禁止匿名 GET」。
 
@@ -27,6 +27,7 @@ Block Public Access **挡不住** OAC。要禁止「同一 key 走 CDN 匿名 GE
 | Sid | Resource suffix | 业务 | 应用读法 | 落地 |
 |-----|-----------------|------|----------|------|
 | `DenyCloudFrontGetLedgerIntake` | `merchant/*/ledger-intake/*` | 流水 processed CSV | CMS 登录后 `GET .../blocks/:id/processed` → 短时 `getUrl`（不回 key、不拼 content/media） | 四桶 CLI 已合并；demo CFN 已写入 |
+| `DenyCloudFrontGetPdfJobSnapshot` | `merchant/*/jobs/pdf/*` | PDF 任务 snapshot JSON（含银行/合作方资料） | 仅 Backend / PDF Lambda IAM `GetObject`；成功后删除，标签 `xt-pdf-job=snapshot` 14 天 lifecycle 兜底 | 仓库已登记；**桶策略与 lifecycle 需人工合并**，实现时未改现网 |
 
 已知仍走公开 CDN、**尚未**收口（不要在流水任务里顺手改）：
 
@@ -60,18 +61,22 @@ SIH Lambda 用 IAM `GetObject`，**不受**本 Deny 约束。私有 key 禁止�
 | `xituan-dev` | `AllowCloudFrontServicePrincipal` | Allow | `cloudfront.amazonaws.com` | GetObject | `…/xituan-dev/*` | SourceArn = `ET7TTQFWQNAX8`（**SIH**，origin 已是 APIGW，对 S3 OAC 无实际作用） |
 | `xituan-dev` | `AllowCloudFrontServiceS3FilePrincipal` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`EJ2S2QK41CGJG`**（现网 S3 直读） |
 | `xituan-dev` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
+| `xituan-dev` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 待人工合并 |
 | `xituan-staging` | （无 Sid）×2 | Allow | IAM user `xituan_content_manager` | Put/Get/Delete + List | 该桶 | — |
 | `xituan-staging` | `AllowCloudFrontServicePrincipal_xituan` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E2E6EX5VJL3DYQ`（**分布已删**） |
 | `xituan-staging` | `AllowCloudFrontServicePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E1YI8M65GLW3GH`（**分布已删**） |
 | `xituan-staging` | `AllowCloudFrontServiceS3FilePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`E29PHKO50LICXE`**（现网 S3 直读） |
 | `xituan-staging` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
+| `xituan-staging` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 待人工合并 |
 | `xituan-demo` | `AllowCloudFrontContentOAC` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`E2G1H6SLDI3HN9`**（CFN `demo-media-stack`） |
 | `xituan-demo` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
+| `xituan-demo` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | demo CFN 已写入；现网待下次 deploy |
 | `xituan` | （无 Sid）×2 | Allow | IAM user `xituan_content_manager` | Put/Get/Delete + List | 该桶 | — |
 | `xituan` | `AllowCloudFrontServicePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E10384UOEQW9X`（**分布已删**） |
 | `xituan` | `AllowCloudFrontServicePrincipal_xituan` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E2LFM8S4ZOB7G7`（**分布已删**） |
 | `xituan` | `AllowCloudFrontServiceS3FilePrincipal` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`E1TDIMNIK71W7J`**（现网 S3 直读） |
 | `xituan` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
+| `xituan` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 待人工合并 |
 
 demo **没有** bucket policy 里的 IAM user Allow。应用读写靠身份策略（见下节），不靠这段资源策略。下次 deploy `demo-media-stack` 会整份替换 demo 策略，YAML 必须继续带 Allow OAC + 全部私有 Deny。
 
@@ -148,6 +153,8 @@ Lambda：`08_async_image_jobs` / `09_expense_receipt_ocr_jobs` 的角色是身�
 }
 ```
 
+PDF snapshot 同样结构，Sid `DenyCloudFrontGetPdfJobSnapshot`，Resource `arn:aws:s3:::BUCKET/merchant/*/jobs/pdf/*`。Lifecycle 见 [`s3-pdf-snapshot-lifecycle`](../../aws-setup/scripts/s3-pdf-snapshot-lifecycle/README.md)。
+
 对挂在该桶上的 **S3 直读** CloudFront（content 与 media 同分布）生效。IAM 用户与 SigV4 不受影响。
 
 ## CLI（所有环境）
@@ -211,5 +218,6 @@ demo 的 `ContentBucketPolicy` 由 CloudFormation 管：只改 CLI 会在下次 
 - [media / content / SIH](../media-cdn-sih-domain-split.md)
 - [流水入账](../ledger-intake/README.md) — 数据块与签名读；GET 策略仍以本文为准
 - [`demo-media-stack.yaml`](../../aws-setup/demo/demo-media-stack.yaml)
+- [合作商 PDF Lambda](../partner-pdf-lambda-jobs.md) — snapshot 私有前缀与 14 天 lifecycle
 - [`aws-deployment-guide.md`](../../aws-setup/aws-deployment-guide.md) — `S3_BUCKET` 环境变量
 - [`textract-iam-permissions.md`](../../aws-setup/textract-iam-permissions.md) — `xituan_content_manager` 另需 Textract，与桶策略无关

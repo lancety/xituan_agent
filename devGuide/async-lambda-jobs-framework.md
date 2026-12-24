@@ -1,6 +1,6 @@
 # Async Lambda Jobs 框架（Phase C1 + C2）
 
-Last updated: 2026-09-07
+Last updated: 2026-12-24
 
 ## 结论
 
@@ -108,7 +108,7 @@ Backend 统一旁路任务：写 `platform.async_jobs` → 按环境投递 → �
 | `JOB_CALLBACK_SECRET_PREVIOUS` | Backend 轮换验签 |
 | `JOB_SQS_QUEUE_URL` | **仅 production**（CFN Output）；dev/demo **留空**；异步 `ASYNC_QUEUE` 用 |
 | `JOB_IMAGE_NORMALIZE_INLINE` | 可选；`true` 强制 inline（sync/async）；默认=无 queue 时 async inline schedule |
-| `NODE_ENV` | 与 CFN `Environment` 一致（ECS 已注入）。`production`/`staging` → SYNC 调 `xituan-{jobSlug}-{NODE_ENV}`；`development`/`demo` → inline |
+| `NODE_ENV` | 与 CFN `Environment` 一致（ECS 已注入）。IMAGE_NORMALIZE：`production`/`staging` → SYNC 调 `xituan-{jobSlug}-{NODE_ENV}`；`development`/`demo` → inline。PDF：仅 `production` 调 `xituan-pdf-production`，其余环境 inline |
 
 ### Demo（单 EC2）
 
@@ -157,7 +157,7 @@ Backend 统一旁路任务：写 `platform.async_jobs` → 按环境投递 → �
 |------|------|
 | **C3** | 上传 enqueue + completion；**默认 sync waitForTerminal**；`_w*` URL 优先 |
 | **C4** | 存量回填：本机批处理全量老图 → canonical + `_w*`；DB 对齐 webp/png；**终态不再保留 jpeg/jpg 业务主路径** |
-| **D** | PDF 异步 |
+| **D** | 合作商发货单 / 结算单 PDF：见 [partner-pdf-lambda-jobs.md](./partner-pdf-lambda-jobs.md)。第一期 `SYNC_INVOKE`；production Lambda `xituan-pdf-production`；dev/demo/staging inline。订单票/收据未做。 |
 
 ## 相关文档
 
@@ -165,3 +165,4 @@ Backend 统一旁路任务：写 `platform.async_jobs` → 按环境投递 → �
 - [媒体 CDN 与 SIH 域名拆分清单](./media-cdn-sih-domain-split.md)（`media`/`wechatMedia`→S3 展示；`SIH`/`wechatSIH`→后端工具）
 - [Planned work 台账](./planned-work/README.md)
 - [Post-deploy ledger](./post-deploy-ledger/README.md)
+- [合作商 PDF Lambda](./partner-pdf-lambda-jobs.md)

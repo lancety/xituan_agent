@@ -1,0 +1,120 @@
+# PDF jobs — production Lambda only (no SQS). Phase 1 is SYNC_INVOKE.
+# Dev / demo / staging use Backend inline renderer (do not deploy this stack).
+# Package lambda/pdf/pdf.zip first (see that README).
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Xituan PDF Lambda — production partner invoice/summary renderer (not for demo/dev/staging)'
+
+Parameters:
+  Environment:
+    Type: String
+    Default: production
+    AllowedValues: [production]
+    Description: CFN stack is production-only; other envs use Backend inline
+
+  MediaBucketName:
+    Type: String
+    Description: Existing merchant media S3 bucket (same as backend S3_BUCKET)
+
+  JobCallbackSecret:
+    Type: String
+    NoEcho: true
+    Description: HMAC secret for job callbacks (same as Backend JOB_CALLBACK_SECRET current)
+
+  CodeS3Bucket:
+    Type: String
+    Default: ''
+    Description: Optional — S3 bucket holding pdf.zip; empty uses inline placeholder
+
+  CodeS3Key:
+    Type: String
+    Default: ''
+    Description: Optional — S3 key of pdf.zip
+
+  LambdaMemoryMb:
+    Type: Number
+    Default: 1536
+    MinValue: 1024
+    MaxValue: 3008
+
+  LambdaTimeoutSeconds:
+    Type: Number
+    Default: 90
+    MinValue: 60
+    MaxValue: 180
+
+Conditions:
+  HasCodeObject: !And
+    - !Not [!Equals [!Ref CodeS3Bucket, '']]
+    - !Not [!Equals [!Ref CodeS3Key, '']]
+
+Resources:
+  PdfLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/xituan-pdf-${Environment}'
+      RetentionInDays: 14
+
+  PdfRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'xituan-pdf-${Environment}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: PdfAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt PdfLogGroup.Arn
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:PutObjectTagging
+                Resource: !Sub 'arn:aws:s3:::${MediaBucketName}/*'
+              - Effect: Allow
+                Action:
+                  - s3:ListBucket
+                Resource: !Sub 'arn:aws:s3:::${MediaBucketName}'
+
+  PdfFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: PdfLogGroup
+    Properties:
+      FunctionName: !Sub 'xituan-pdf-${Environment}'
+      Runtime: nodejs20.x
+      Handler: handler.handler
+      MemorySize: !Ref LambdaMemoryMb
+      Timeout: !Ref LambdaTimeoutSeconds
+      Role: !GetAtt PdfRole.Arn
+      Environment:
+        Variables:
+          JOB_CALLBACK_SECRET: !Ref JobCallbackSecret
+          MEDIA_BUCKET: !Ref MediaBucketName
+      Code: !If
+        - HasCodeObject
+        - S3Bucket: !Ref CodeS3Bucket
+          S3Key: !Ref CodeS3Key
+        - ZipFile: |
+            exports.handler = async () => {
+              throw new Error('Upload pdf.zip (see xituan_agent/lambda/pdf/README.md)');
+            };
+
+Outputs:
+  PdfFunctionName:
+    Description: Backend derives SYNC_INVOKE name as xituan-pdf-production from NODE_ENV
+    Value: !Ref PdfFunction
+    Export:
+      Name: !Sub 'xituan-pdf-fn-${Environment}'
+
+  PdfFunctionArn:
+    Value: !GetAtt PdfFunction.Arn
