@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预定 · 气球定制｜喜团</title>
+<style>
+  :root {
+    --mode: #f59e0b;
+    --mode-fill: #d97706;
+    --mode-ink: #b45309;
+    --mode-bg: #fffbeb;
+    --mode-border: #fde68a;
+    --navy: #14365e;
+    --yellow: #f0b429;
+    --ui-bg: #f3f5f7;
+    --ui-line: #e5e7eb;
+    --free: #10b981;
+    --req: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--navy); font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .poster {
+    width: 1080px; height: 1920px; margin: 0 auto; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(245,158,11,.20), transparent 28%),
+      linear-gradient(180deg, #fffbeb 0%, #fffdf7 42%, #fff 100%);
+    padding: 56px 64px 48px;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { height: 54px; width: auto; background: transparent; padding: 0; }
+  .brandcn { font-size: 36px; font-weight: 900; color: #18C0C8; line-height: 1; }
+  .place { font-size: 28px; font-weight: 800; color: var(--mode-ink); }
+  .tagrow {
+    display: flex; align-items: stretch; gap: 14px; margin-top: 36px;
+  }
+  .tag {
+    display: inline-flex; align-items: center; margin-top: 0; padding: 10px 22px; border-radius: 999px;
+    background: #fff; border: 2px solid var(--mode); color: var(--mode-ink);
+    font-size: 28px; font-weight: 800; line-height: 1.2;
+  }
+  .plats { display: flex; align-items: stretch; gap: 16px; }
+  .plat {
+    display: flex; align-items: center; gap: 8px; height: 100%; flex: none;
+    color: var(--mode-ink);
+  }
+  .plat .ico {
+    height: 100%; aspect-ratio: 1 / 1; flex: none;
+    border-radius: 50%; background: #fff; border: 2px solid var(--mode);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .plat svg { width: 40px; height: 40px; display: block; }
+  .plat.h5 svg { transform: translateY(3px); }
+  .plat span { font-size: 22px; font-weight: 800; line-height: 1; white-space: nowrap; }
+  h2 {
+    margin: 24px 0 0; font-size: 64px; line-height: 1.28; font-weight: 900;
+    letter-spacing: -0.02em; color: var(--navy);
+  }
+  .proof {
+    margin: 22px 0 0; font-size: 28px; line-height: 1.45; font-weight: 700; color: #1d4b73;
+  }
+  .proof em { font-style: normal; color: #c48400; }
+  .shots {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px;
+    margin-top: 28px; height: 1048px; overflow: hidden;
+  }
+  .shotcol { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .shotlabel { font-size: 24px; font-weight: 800; color: var(--mode-ink); margin: 0 0 10px; }
+  .phone {
+    flex: 1; min-height: 0; background: #fff; border: 3px solid var(--mode-border); border-radius: 28px; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(20,54,94,.12);
+    display: flex; flex-direction: column;
+  }
+  .phone.crop { align-items: flex-start; }
+  .ui {
+    flex: 1; min-height: 0; width: 100%; background: var(--ui-bg);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .phone.crop .ui { width: 136%; height: 100%; flex: none; }
+  .nav {
+    height: 52px; background: #fff; display: flex; align-items: center; justify-content: center;
+    position: relative; border-bottom: 1px solid #eef2f4; flex-shrink: 0;
+  }
+  .back {
+    position: absolute; left: 14px; top: 10px; width: 32px; height: 32px; border-radius: 50%;
+    background: #9aa3ad; color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .back svg { width: 16px; height: 16px; display: block; }
+  .nav-title { font-size: 20px; font-weight: 700; color: #4b5563; }
+  .tabs {
+    display: flex; background: #fff; padding: 0 8px; flex-shrink: 0;
+    border-bottom: 1px solid #eef2f4;
+  }
+  .tab {
+    flex: 1; text-align: center; padding: 14px 0 12px; font-size: 20px; color: #6b7280;
+    border-bottom: 3px solid transparent; font-weight: 600;
+  }
+  .tab.on { color: var(--mode-ink); border-bottom-color: var(--mode); }
+  .scroll { flex: 1; min-height: 0; overflow: hidden; padding: 12px 12px 0; display: flex; flex-direction: column; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px;
+  }
+  .prod { display: flex; gap: 12px; }
+  .prod img {
+    width: 108px; height: 108px; object-fit: cover; border-radius: 10px; flex-shrink: 0;
+    background: #eee;
+  }
+  .prod h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; color: var(--mode-ink); font-weight: 800; }
+  .meta { margin: 0 0 6px; font-size: 15px; color: #6b7280; line-height: 1.4; }
+  .meta b { color: #374151; font-weight: 600; }
+  .sec-title { margin: 0 0 12px; font-size: 18px; font-weight: 800; color: var(--mode-ink); }
+  .group { margin-bottom: 14px; }
+  .group:last-child { margin-bottom: 0; }
+  .gname { font-size: 16px; font-weight: 700; color: #374151; margin-bottom: 8px; }
+  .gname span { color: var(--req); font-weight: 700; margin-left: 6px; font-size: 14px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt {
+    border: 1.5px solid var(--ui-line); border-radius: 10px; padding: 10px 8px; text-align: center;
+    background: #fff;
+  }
+  .opt.on { border-color: var(--mode); background: var(--mode-bg); }
+  .opt .n { display: block; font-size: 16px; color: #111827; font-weight: 600; }
+  .opt .p { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--mode-ink); }
+  .opt .p.free { color: var(--free); }
+  .ref-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .ref-head .sec-title { margin: 0; }
+  .ref-head small { font-size: 14px; color: #9ca3af; font-weight: 600; }
+  .note {
+    min-height: 56px; border: 1.5px solid var(--ui-line); border-radius: 10px;
+    padding: 8px 10px; color: #9ca3af; font-size: 14px; line-height: 1.45; background: #fff;
+  }
+  .qtyrow { display: flex; align-items: center; justify-content: space-between; }
+  .qtyprice { font-size: 22px; font-weight: 800; color: #e74c3c; }
+  .qtybox {
+    display: flex; align-items: center; border: 1.5px solid var(--ui-line); border-radius: 10px; overflow: hidden;
+  }
+  .qtybox span {
+    width: 36px; height: 34px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #374151; background: #f9fafb;
+  }
+  .qtybox b {
+    width: 42px; height: 34px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; background: #fff; border-left: 1px solid var(--ui-line); border-right: 1px solid var(--ui-line);
+  }
+  .addpic {
+    width: 124px; height: 124px; border: 2px dashed #d1d5db; border-radius: 12px;
+    background: #f9fafb; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #6b7280;
+  }
+  .addpic .plus { font-size: 34px; line-height: 1; font-weight: 400; color: #9ca3af; }
+  .addpic .lbl { margin-top: 6px; font-size: 14px; }
+  .cartbar {
+    flex-shrink: 0; background: #fff; padding: 12px; border-top: 1px solid #eef2f4;
+  }
+  .cart {
+    height: 48px; border-radius: 12px; background: var(--mode-fill); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800;
+  }
+  .preset-clip { flex: 1; min-height: 0; overflow: hidden; padding: 12px 12px 12px; }
+  .preset-grid {
+    width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .preset-grid img {
+    width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; background: #e5e7eb;
+  }
+  .foot {
+    position: absolute; left: 64px; right: 64px; bottom: 48px;
+    display: grid; grid-template-columns: 168px 1fr; gap: 24px; align-items: center;
+    background: #fff; border: 3px solid var(--mode); border-radius: 28px; padding: 22px 26px;
+  }
+  .foot img.qr { width: 168px; height: 168px; object-fit: contain; }
+  .foot strong { display: block; font-size: 40px; }
+  .foot span { display: block; margin-top: 8px; font-size: 26px; color: #1d4b73; }
+  .ctarow { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .foot b { font-size: 28px; font-weight: 800; color: var(--mode-ink); white-space: nowrap; }
+  .cta {
+    display: inline-block; background: var(--yellow); color: #fff;
+    font-size: 28px; font-weight: 900; padding: 10px 18px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<article class="poster">
+  <div class="top">
+    <div class="brand">
+      <img class="logo" src="assets/logo-xituan-text-v2.png" alt="XITUAN">
+      <span class="brandcn">喜团</span>
+    </div>
+    <div class="place">订阅制 · 不抽成 · 完整后台功能</div>
+  </div>
+  <div class="tagrow">
+    <div class="tag">预定 · 气球定制</div>
+    <div class="plats" aria-label="顾客可在 H5、小程序、Android、iOS 下单">
+      <div class="plat h5" title="H5 网页">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+          </svg>
+        </div>
+        <span>H5</span>
+      </div>
+      <div class="plat" title="微信小程序">
+        <div class="ico">
+          <svg viewBox="5 5 14 14" fill="currentColor" aria-hidden="true">
+            <path d="M13 9.5V14.5C13 16.433 11.433 18 9.5 18C7.567 18 6 16.433 6 14.5C6 12.8056 7.20308 11.3944 8.80107 11.07L9.78108 10.8711L10.1789 12.8311L9.19893 13.03C8.51468 13.1689 8 13.7755 8 14.5C8 15.3284 8.67157 16 9.5 16C10.3284 16 11 15.3284 11 14.5V9.5C11 7.567 12.567 6 14.5 6C16.433 6 18 7.567 18 9.5C18 11.1944 16.7969 12.6056 15.1989 12.93L14.2189 13.1289L13.8211 11.1689L14.8011 10.97C15.4853 10.8311 16 10.2245 16 9.5C16 8.67157 15.3284 8 14.5 8C13.6716 8 13 8.67157 13 9.5Z"/>
+          </svg>
+        </div>
+        <span>小程序</span>
+      </div>
+      <div class="plat" title="Android 顾客 App">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/>
+          </svg>
+        </div>
+        <span>Android</span>
+      </div>
+      <div class="plat" title="iOS 顾客 App">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+          </svg>
+        </div>
+        <span>iOS</span>
+      </div>
+    </div>
+  </div>
+  <h2>气球定制选项和加价写进系统，<br>不用再一条条回微信确认。</h2>
+  <p class="proof">顾客自己下单，<em>收款进你自己账户</em>。</p>
+  <div class="shots">
+    <div class="shotcol">
+      <div class="shotlabel">定制选项顾客自己勾</div>
+      <div class="phone">
+        <div class="ui">
+          <div class="nav">
+            <div class="back" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </div>
+            <div class="nav-title">Happy Balloons</div>
+          </div>
+          <div class="tabs">
+            <div class="tab on">产品定制</div>
+            <div class="tab">预设列表</div>
+          </div>
+          <div class="scroll">
+            <div class="card prod">
+              <img src="assets/bouquet-101041-b.jpg" alt="">
+              <div>
+                <h3>6个乳胶气球 + 24寸填充波波氦气球花束</h3>
+                <p class="meta">基础价格：<b>$59.00</b></p>
+                <p class="meta">产品选项：颜色主题 / 个性印字</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sec-title">定制选项</div>
+              <div class="group">
+                <div class="gname">颜色主题 <span>必选</span></div>
+                <div class="opts">
+                  <div class="opt on"><span class="n">粉色系</span><span class="p free">免费</span></div>
+                  <div class="opt"><span class="n">蓝色系</span><span class="p free">免费</span></div>
+                </div>
+              </div>
+              <div class="group">
+                <div class="gname">个性印字 <span>必选</span></div>
+                <div class="opts">
+                  <div class="opt on"><span class="n">不加印字</span><span class="p free">免费</span></div>
+                  <div class="opt"><span class="n">加印字</span><span class="p">+$20.00</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ref-head">
+                <div class="sec-title">备注</div>
+                <small>（可选）</small>
+              </div>
+              <div class="note">请输入备注信息，如颜色偏好、印字内容和取货时间</div>
+            </div>
+            <div class="card qtyrow">
+              <div class="qtyprice">$59.00 ×</div>
+              <div class="qtybox"><span>-</span><b>1</b><span>+</span></div>
+            </div>
+            <div class="card">
+              <div class="ref-head">
+                <div class="sec-title">参考图片</div>
+                <small>（可选，最多5张）</small>
+              </div>
+              <div class="addpic">
+                <div class="plus">+</div>
+                <div class="lbl">添加图片</div>
+              </div>
+            </div>
+          </div>
+          <div class="cartbar"><div class="cart">加入购物车</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="shotcol">
+      <div class="shotlabel">预设款式给顾客挑选</div>
+      <div class="phone crop">
+        <div class="ui">
+          <div class="nav">
+            <div class="back" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </div>
+            <div class="nav-title">Happy Balloons</div>
+          </div>
+          <div class="tabs">
+            <div class="tab">产品定制</div>
+            <div class="tab on">预设列表</div>
+          </div>
+          <div class="preset-clip">
+            <div class="preset-grid">
+              <img src="assets/bouquet-101041.jpg" alt="">
+              <img src="assets/foil-101004.jpg" alt="">
+              <img src="assets/number-101018.jpg" alt="">
+              <img src="assets/bubble-101043.jpg" alt="">
+              <img src="assets/days100-301007.jpg" alt="">
+              <img src="assets/penguin-301006.jpg" alt="">
+              <img src="assets/flowers-102001.jpg" alt="">
+              <img src="assets/party-301000.jpg" alt="">
+              <img src="assets/confetti-101006.jpg" alt="">
+              <img src="assets/birthday-401022.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <img class="qr" src="assets/qr-contact-wechat.jpg" alt="联系客服微信二维码">
+    <div>
+      <strong>微信 xituan2024</strong>
+      <span>先加微信，发你体验店和后台演示。</span>
+      <div class="ctarow">
+        <b>澳洲本地服务</b>
+        <div class="cta">免费陪跑第一场线上活动</div>
+      </div>
+    </div>
+  </div>
+</article>
+</body>
+</html>

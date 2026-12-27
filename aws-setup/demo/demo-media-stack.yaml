@@ -135,6 +135,12 @@ Resources:
               Service: cloudfront.amazonaws.com
             Action: s3:GetObject
             Resource: !Sub '${MediaBucket.Arn}/merchant/*/jobs/pdf/*'
+          - Sid: DenyCloudFrontGetHelpJson
+            Effect: Deny
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${MediaBucket.Arn}/help/*/*.json'
           # Upload PUT distribution is CLI-managed (not this stack). Keep this Sid or the next
           # demo-media deploy drops the only PutObject grant. Distribution: E3BQY4W5UZ9B6T
           - Sid: AllowCloudFrontUploadOACPut

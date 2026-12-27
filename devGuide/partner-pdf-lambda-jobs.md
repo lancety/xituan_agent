@@ -47,7 +47,7 @@ Renderer：`pdf-lib` + `bwip-js` + `SimHei-Regular.ttf`；logo 用商户设置 `
 4. 合并 lifecycle 规则 `xituan-pdf-snapshot-expire-14d`。
 5. 无 Invoke 权限时 production 生成应失败可见。
 
-实现本功能时**没有**改现网桶策略、lifecycle 或跑 CFN。
+2026-12-24 现网已完成：栈 `xituan-pdf-production`、ECS 角色内联策略 `pdf-lambda-invoke`、四桶 Deny、四桶 lifecycle。
 
 ## 明确不做（本期）
 

@@ -13,6 +13,10 @@
     {
       "sid": "DenyCloudFrontGetPdfJobSnapshot",
       "resourceSuffix": "merchant/*/jobs/pdf/*"
+    },
+    {
+      "sid": "DenyCloudFrontGetHelpJson",
+      "resourceSuffix": "help/*/*.json"
     }
   ]
 }

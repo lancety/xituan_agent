@@ -27,7 +27,8 @@ Block Public Access **挡不住** OAC。要禁止「同一 key 走 CDN 匿名 GE
 | Sid | Resource suffix | 业务 | 应用读法 | 落地 |
 |-----|-----------------|------|----------|------|
 | `DenyCloudFrontGetLedgerIntake` | `merchant/*/ledger-intake/*` | 流水 processed CSV | CMS 登录后 `GET .../blocks/:id/processed` → 短时 `getUrl`（不回 key、不拼 content/media） | 四桶 CLI 已合并；demo CFN 已写入 |
-| `DenyCloudFrontGetPdfJobSnapshot` | `merchant/*/jobs/pdf/*` | PDF 任务 snapshot JSON（含银行/合作方资料） | 仅 Backend / PDF Lambda IAM `GetObject`；成功后删除，标签 `xt-pdf-job=snapshot` 14 天 lifecycle 兜底 | 仓库已登记；**桶策略与 lifecycle 需人工合并**，实现时未改现网 |
+| `DenyCloudFrontGetPdfJobSnapshot` | `merchant/*/jobs/pdf/*` | PDF 任务 snapshot JSON（含银行/合作方资料） | 仅 Backend / PDF Lambda IAM `GetObject`；成功后删除，标签 `xt-pdf-job=snapshot` 14 天 lifecycle 兜底 | 四桶 CLI 已合并 Deny 与 lifecycle；demo CFN 已写入 |
+| `DenyCloudFrontGetHelpJson` | `help/*/*.json` | 帮助文章 JSON | 助理与使用说明页只读本环境库，不直读 S3。本地改稿与同步用运维凭证。同篇截图 `help/<locale>/<articleId>/image/...` 仍走公开 CDN | 已写入 prefixes.json 与 demo CFN；现网 Deny 待确认后合并 |
 
 已知仍走公开 CDN、**尚未**收口（不要在流水任务里顺手改）：
 
@@ -61,22 +62,26 @@ SIH Lambda 用 IAM `GetObject`，**不受**本 Deny 约束。私有 key 禁止�
 | `xituan-dev` | `AllowCloudFrontServicePrincipal` | Allow | `cloudfront.amazonaws.com` | GetObject | `…/xituan-dev/*` | SourceArn = `ET7TTQFWQNAX8`（**SIH**，origin 已是 APIGW，对 S3 OAC 无实际作用） |
 | `xituan-dev` | `AllowCloudFrontServiceS3FilePrincipal` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`EJ2S2QK41CGJG`**（现网 S3 直读） |
 | `xituan-dev` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
-| `xituan-dev` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 待人工合并 |
+| `xituan-dev` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | — |
+| `xituan-dev` | `DenyCloudFrontGetHelpJson` | Deny | CloudFront | GetObject | `…/help/*/*.json` | 待合并 |
 | `xituan-staging` | （无 Sid）×2 | Allow | IAM user `xituan_content_manager` | Put/Get/Delete + List | 该桶 | — |
 | `xituan-staging` | `AllowCloudFrontServicePrincipal_xituan` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E2E6EX5VJL3DYQ`（**分布已删**） |
 | `xituan-staging` | `AllowCloudFrontServicePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E1YI8M65GLW3GH`（**分布已删**） |
 | `xituan-staging` | `AllowCloudFrontServiceS3FilePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`E29PHKO50LICXE`**（现网 S3 直读） |
 | `xituan-staging` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
-| `xituan-staging` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 待人工合并 |
+| `xituan-staging` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | — |
+| `xituan-staging` | `DenyCloudFrontGetHelpJson` | Deny | CloudFront | GetObject | `…/help/*/*.json` | 待合并 |
 | `xituan-demo` | `AllowCloudFrontContentOAC` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`E2G1H6SLDI3HN9`**（CFN `demo-media-stack`） |
 | `xituan-demo` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
-| `xituan-demo` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | demo CFN 已写入；现网待下次 deploy |
+| `xituan-demo` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 现网已合并；demo CFN 已写入 |
+| `xituan-demo` | `DenyCloudFrontGetHelpJson` | Deny | CloudFront | GetObject | `…/help/*/*.json` | demo CFN 已写入；现网待合并 |
 | `xituan` | （无 Sid）×2 | Allow | IAM user `xituan_content_manager` | Put/Get/Delete + List | 该桶 | — |
 | `xituan` | `AllowCloudFrontServicePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E10384UOEQW9X`（**分布已删**） |
 | `xituan` | `AllowCloudFrontServicePrincipal_xituan` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E2LFM8S4ZOB7G7`（**分布已删**） |
 | `xituan` | `AllowCloudFrontServiceS3FilePrincipal` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`E1TDIMNIK71W7J`**（现网 S3 直读） |
 | `xituan` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
-| `xituan` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | 待人工合并 |
+| `xituan` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | — |
+| `xituan` | `DenyCloudFrontGetHelpJson` | Deny | CloudFront | GetObject | `…/help/*/*.json` | 待合并 |
 
 demo **没有** bucket policy 里的 IAM user Allow。应用读写靠身份策略（见下节），不靠这段资源策略。下次 deploy `demo-media-stack` 会整份替换 demo 策略，YAML 必须继续带 Allow OAC + 全部私有 Deny。
 

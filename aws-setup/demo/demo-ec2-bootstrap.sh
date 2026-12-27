@@ -75,6 +75,17 @@ if ! sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='${DEMO
 fi
 log "DATABASE_URL=postgresql://postgres:${DEMO_DB_PASSWORD}@127.0.0.1:5432/${DEMO_DB_NAME}"
 
+log "=== pgvector ==="
+PG_MAJOR="$(sudo -u postgres psql -tAc "SHOW server_version_num" | awk '{print int($1/10000)}')"
+apt-get install -y "postgresql-server-dev-${PG_MAJOR}" git
+if [ ! -f "/usr/share/postgresql/${PG_MAJOR}/extension/vector.control" ]; then
+  rm -rf /tmp/pgvector
+  git clone --branch v0.8.7 --depth 1 https://github.com/pgvector/pgvector.git /tmp/pgvector
+  make -C /tmp/pgvector
+  make -C /tmp/pgvector install
+fi
+sudo -u postgres psql -tAc "SELECT default_version FROM pg_available_extensions WHERE name='vector'"
+
 log "=== app directory ==="
 mkdir -p "$(dirname "$DEMO_APP_DIR")"
 chown -R "${APP_USER}:${APP_USER}" "$(dirname "$DEMO_APP_DIR")"
