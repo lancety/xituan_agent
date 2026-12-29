@@ -1,6 +1,6 @@
 # S3 桶访问模型与私有前缀
 
-Last updated: 2026-12-24
+Last updated: 2026-12-27
 
 Skill checklist：`.cursor/skills/s3-bucket-access/SKILL.md`。直传 PUT 主机与三步协议仍以 [S3 直传约定](../../.cursor/skills/s3-direct-upload/reference.md) 为准。本文管 **对象谁能 GET**、桶策略怎么改、以及私有前缀登记，避免以后 S3/CDN 改动漏掉「禁止匿名 GET」。
 
@@ -28,7 +28,7 @@ Block Public Access **挡不住** OAC。要禁止「同一 key 走 CDN 匿名 GE
 |-----|-----------------|------|----------|------|
 | `DenyCloudFrontGetLedgerIntake` | `merchant/*/ledger-intake/*` | 流水 processed CSV | CMS 登录后 `GET .../blocks/:id/processed` → 短时 `getUrl`（不回 key、不拼 content/media） | 四桶 CLI 已合并；demo CFN 已写入 |
 | `DenyCloudFrontGetPdfJobSnapshot` | `merchant/*/jobs/pdf/*` | PDF 任务 snapshot JSON（含银行/合作方资料） | 仅 Backend / PDF Lambda IAM `GetObject`；成功后删除，标签 `xt-pdf-job=snapshot` 14 天 lifecycle 兜底 | 四桶 CLI 已合并 Deny 与 lifecycle；demo CFN 已写入 |
-| `DenyCloudFrontGetHelpJson` | `help/*/*.json` | 帮助文章 JSON | 助理与使用说明页只读本环境库，不直读 S3。本地改稿与同步用运维凭证。同篇截图 `help/<locale>/<articleId>/image/...` 仍走公开 CDN | 已写入 prefixes.json 与 demo CFN；现网 Deny 待确认后合并 |
+| `DenyCloudFrontGetHelpJson` | `help/*/*.json` | 帮助文章 JSON | 助理与使用说明页只读本环境库，不直读 S3。本地改稿与同步用运维凭证。同篇截图 `help/<locale>/<articleId>/image/...` 仍走公开 CDN | `xituan-dev` CLI 已合并；staging / demo / prod 待确认后合并。demo CFN 已写入 |
 
 已知仍走公开 CDN、**尚未**收口（不要在流水任务里顺手改）：
 
@@ -63,7 +63,7 @@ SIH Lambda 用 IAM `GetObject`，**不受**本 Deny 约束。私有 key 禁止�
 | `xituan-dev` | `AllowCloudFrontServiceS3FilePrincipal` | Allow | CloudFront | GetObject | `…/*` | SourceArn = **`EJ2S2QK41CGJG`**（现网 S3 直读） |
 | `xituan-dev` | `DenyCloudFrontGetLedgerIntake` | Deny | CloudFront | GetObject | `…/merchant/*/ledger-intake/*` | — |
 | `xituan-dev` | `DenyCloudFrontGetPdfJobSnapshot` | Deny | CloudFront | GetObject | `…/merchant/*/jobs/pdf/*` | — |
-| `xituan-dev` | `DenyCloudFrontGetHelpJson` | Deny | CloudFront | GetObject | `…/help/*/*.json` | 待合并 |
+| `xituan-dev` | `DenyCloudFrontGetHelpJson` | Deny | CloudFront | GetObject | `…/help/*/*.json` | — |
 | `xituan-staging` | （无 Sid）×2 | Allow | IAM user `xituan_content_manager` | Put/Get/Delete + List | 该桶 | — |
 | `xituan-staging` | `AllowCloudFrontServicePrincipal_xituan` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E2E6EX5VJL3DYQ`（**分布已删**） |
 | `xituan-staging` | `AllowCloudFrontServicePrincipal_lancety` | Allow | CloudFront | GetObject | `…/*` | SourceArn `E1YI8M65GLW3GH`（**分布已删**） |

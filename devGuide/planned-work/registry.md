@@ -1,6 +1,6 @@
 # Planned Work Registry（巡检入口）
 
-Last updated: 2026-12-21（商家 App 先发不带唤醒词；流式后再听唤醒后置）
+Last updated: 2026-12-29（CMS 剩余帮助稿列为 low planned）
 
 **日常巡检：「检查规划」** — 打开本文件；需要细节再进 Entry。
 
@@ -12,6 +12,7 @@ Cursor plan 三桶：草稿 `C:/Users/lance/.cursor/plans/`；待做 / 已完成
 
 | ID | 状态 | 简述 | 目标阶段/触发 | 下一动作 | Entry | Last updated |
 |----|------|------|---------------|----------|-------|--------------|
+| `partner-pickup` | `planned` | 分销商自提：供货自提单走发货单月结；按批自提走订单并向分销商结算服务费 | **high** 最高优先 | 按 plan 做后端、CMS、Site 第一期 | [entry](./entries/2026-12-partner-pickup.md) | 2026-12-29 |
 | `merchant-ai-assistant` | `planned` | CMS 助手已落地；商家 App 先发打字、按住说话、手动流式，不听唤醒词 | planned | 先发无唤醒词 App；流式打开后听唤醒词后置 | [entry](./entries/2026-12-merchant-ai-assistant.md) | 2026-12-21 |
 | `merchant-enabled-languages` | `planned` | 商户启用语言选择、套餐语言上限、翻译审核后写入 | planned | 从助手计划拆出，单独排期 | [entry](./entries/2026-12-merchant-enabled-languages.md) | 2026-12-18 |
 | `mobile-markdown-body-image-insert` | `planned` | 商家 App 与微信商户正文 Markdown 插图；CMS 与阅读端已落地 | **mid** 主动启动 | 单独做，不接 CMS 裁剪弹窗 | [entry](./entries/2026-11-mobile-markdown-body-image-insert.md) | 2026-11-27 |
@@ -29,6 +30,7 @@ Cursor plan 三桶：草稿 `C:/Users/lance/.cursor/plans/`；待做 / 已完成
 | `category-cache-cross-clients` | `planned` | 分类 sync 契约复用到 CMS/Site/微信/Customer | mid | Merchant App 已完成；其余端待启动 | [entry](./entries/2026-11-category-cache-cross-clients.md) | 2026-11-07 |
 | `profile-error-copy-i18n` | `planned` | 登录/资料错误文案从 codebase `PROFILE_ERROR_COPY` 挪到各端 i18n | **mid** | 空窗做；API 已是 BusinessError code | [entry](./entries/2026-06-profile-error-copy-i18n.md) | 2026-11-16 |
 | `last-used-delivery-address` | `planned` | 默认地址→最近配送地址 | **low** | 空窗再做 | [entry](./entries/2026-11-last-used-delivery-address.md) | 2026-11-16 |
+| `cms-help-articles-remaining` | `planned` | CMS 帮助稿还缺仪表盘、系统设置、报表报税 3 页、系统监控 2 页 | **low** | 空窗再写；语言稿和商家 App 后置 | [entry](./entries/2026-12-cms-help-articles-remaining.md) | 2026-12-29 |
 | `gst-effective-date-cutover` | `blocked` | GST 生效日 D 切齐（**仅 todo，不实施**） | **未决：ATO 的 D** | 等 D；未决项见 entry；SQL 草稿已备勿跑 | [entry](./entries/2026-10-gst-effective-date-cutover.md) | 2026-10-30 |
 | `fb-product-reports-enforcement` | `planned` | 商品合规举报 App+S3 备份+Platform 商品 Tab；下架/`pt::`/商户邮件/协议 | Platform 聊天反馈管理页上线后主动启动 | SQL 已在 0373；先实现聊天管理页，再开本 entry | [entry](./entries/2026-10-fb-product-reports-enforcement.md) | 2026-10-20 |
 | `platform-feedback-ai-triage` | `planned` | 多类型反馈 AI 预处理 + 自动/人工裁定 | IM 举报/屏蔽上架后主动启动设计 | 先写反馈类型/报告 schema；Phase 1 IM 勿接真模型 | [entry](./entries/2026-10-platform-feedback-ai-triage.md) | 2026-10-20 |
