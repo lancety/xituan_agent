@@ -1,3 +1,27 @@
+## [4.6.0] - 2026-12-30
+
+### 🐛 修复
+
+- docs(help): register help S3 prefix and demo pgvector bootstrap
+- docs(pdf): add partner PDF lambda jobs, snapshot prefix and lifecycle
+- docs: note the merchant iOS CDPDebugAPI launch crash
+
+### 📚 文档
+
+- docs: register partner pickup and remaining CMS help work
+- docs(cron): add ai-usage-archive EventBridge job
+- docs(ai): align assistant, usage and planned-work notes with current code
+- docs(planned-work): align merchant AI vocab and shop-language rules
+- docs(ai): merchant assistant read tools and support notes
+- docs(devGuide): merchant assistant MCP, customer queries and order-kind tools
+- docs: merchant AI assistant read tools guide, planned-work entries and research notes
+- docs(ai): document preferredSource-first form-ml source selection
+- docs(devGuide): update multilingual AI assist guide
+
+### 🔧 构建/配置
+
+- chore(scripts): update unified-release script
+
 ## [4.5.0] - 2026-12-23
 
 ### ✨ 新功能
