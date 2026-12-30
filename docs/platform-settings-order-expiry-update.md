@@ -6,7 +6,7 @@
 ## 业务需求
 - **regular（常规订单）**: 时效性一般，12小时过期
 - **offer（特价订单）**: 时效性强，库存管理需要更敏感的更新和清理，30分钟过期
-- **preorder（预约订单）**: 需要后台确认，用户需要更多时间才能付款，48小时过期
+- **preorder（预定订单）**: 需要后台确认，用户需要更多时间才能付款，48小时过期
 
 ## 更改内容
 
@@ -33,7 +33,7 @@
 export interface iOrderSettings {
   pendingPayExpMinutes_regular: number;   // 常规订单过期时间（分钟）- 12小时
   pendingPayExpMinutes_offer: number;     // 特价订单过期时间（分钟）- 30分钟
-  pendingPayExpMinutes_preorder: number;  // 预约订单过期时间（分钟）- 48小时
+  pendingPayExpMinutes_preorder: number;  // 预定订单过期时间（分钟）- 48小时
 }
 ```
 

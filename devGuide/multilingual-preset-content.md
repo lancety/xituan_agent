@@ -239,9 +239,9 @@ export const orderTextsMultilang: Record<keyof iOrderTexts, Record<string, {
       zh_tw: '團購'
     },
     preorder: {
-      zh_cn: '预约',
+      zh_cn: '预定',
       en: 'Preorder',
-      zh_tw: '預約'
+      zh_tw: '預定'
     }
   },
   labels: {

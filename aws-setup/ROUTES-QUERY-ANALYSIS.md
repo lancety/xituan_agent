@@ -50,7 +50,7 @@
 | `GET /api/orders/:id` | 读 | 中等 | 订单详情，多表 JOIN |
 | `GET /api/carts` | 读 | 中等 | 购物车，关联商品信息 |
 | `GET /api/offers` | 读 | 中等 | 团购列表，关联商品 |
-| `GET /api/preorders` | 读 | 中等 | 预订单列表，JOIN |
+| `GET /api/preorders` | 读 | 中等 | 预定列表，JOIN |
 | `GET /api/products/:id/option-groups` | 读 | 中等 | 产品选项，多表关联 |
 
 **占比**: ~30% 用户端请求

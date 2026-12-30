@@ -2,7 +2,7 @@
 
 ## 📋 项目概述
 
-本方案实现了一个基于**订单拆分架构**的专业订单状态管理系统，支持多种订单模式（普通、团购、预约等）的独立处理，通过付款父子结构实现合并支付，并集成了多支付方式支持，确保系统架构简洁、业务逻辑清晰、维护成本低。
+本方案实现了一个基于**订单拆分架构**的专业订单状态管理系统，支持多种订单模式（普通、团购、预定等）的独立处理，通过付款父子结构实现合并支付，并集成了多支付方式支持，确保系统架构简洁、业务逻辑清晰、维护成本低。
 
 ### 核心设计理念
 - 🎯 **订单独立性**: 拆分后的订单完全独立，无业务逻辑关联
@@ -13,7 +13,7 @@
 - 💳 **支付灵活**: 支持多种支付方式和状态分离
 
 ### 核心特性
-- ✅ 多订单模式支持（普通、团购、预约）
+- ✅ 多订单模式支持（普通、团购、预定）
 - ✅ 订单拆分和独立处理
 - ✅ 付款父子结构管理
 - ✅ 状态转换规则引擎
@@ -37,7 +37,7 @@
 前端混合订单 → 后端拆分处理 → 独立订单管理
 ├── 普通商品 → 普通订单 (mode: REGULAR)
 ├── 团购商品 → 团购订单 (mode: OFFER, mode_instance_id: offer_id)
-└── 预约商品 → 预约订单 (mode: PREORDER, mode_instance_id: preorder_id)
+└── 预定商品 → 预定订单 (mode: PREORDER, mode_instance_id: preorder_id)
 ```
 
 ### 数据库层设计
@@ -124,15 +124,15 @@ offer_products (团购产品表)
 ├── total_stock (总库存)
 └── 其他团购产品字段...
 
--- 预约产品库存表
-products_preorderable (预约产品表)
+-- 预定产品库存表
+products_preorderable (预定产品表)
 ├── id (主键)
 ├── product_id (产品ID)
 ├── promote_id (推广ID，可为空)
-├── stock (预约库存：从products表借用)
+├── stock (预定库存：从products表借用)
 ├── reserved_stock (已预订数量)
 ├── total_stock (总库存)
-└── 其他预约产品字段...
+└── 其他预定产品字段...
 
 -- 库存锁定表（支持多类型产品）
 inventory_locks (库存锁定表)
@@ -180,7 +180,7 @@ inventory_transactions (库存交易记录表)
 基础产品库存 (products)
 ├── 普通产品库存 (直接使用)
 ├── 团购产品库存 (通过 offer_products 借用)
-└── 预约产品库存 (通过 products_preorderable 借用)
+└── 预定产品库存 (通过 products_preorderable 借用)
 ```
 
 ### 库存借用机制
@@ -208,18 +208,18 @@ if (!offerProduct.isQuantityAvailable(quantity)) {
 // 3. Offer截单时：将剩余库存返还给 products.stock
 ```
 
-#### 3. 预约产品 (PREORDER)
+#### 3. 预定产品 (PREORDER)
 ```typescript
 // 使用 products_preorderable 表的库存（从 products 表借用）
 const preorderProduct = await preorderProductRepo.findByProductAndPromote(productId, promoteId);
 if (!preorderProduct.isQuantityAvailable(quantity)) {
-  throw new Error('预约库存不足');
+  throw new Error('预定库存不足');
 }
 
 // 库存借用流程：
-// 1. 预约活动创建时：从 products.stock 借用到 products_preorderable.stock
+// 1. 预定活动创建时：从 products.stock 借用到 products_preorderable.stock
 // 2. 订单创建时：从 products_preorderable.stock 预留到 products_preorderable.reserved_stock
-// 3. 预约截止时：将剩余库存返还给 products.stock
+// 3. 预定截止时：将剩余库存返还给 products.stock
 ```
 
 ### 库存锁定机制
@@ -395,7 +395,7 @@ enum epOrderStatus {
 enum epOrderMode {
   REGULAR = 'REGULAR',      // 普通订单
   OFFER = 'OFFER',          // 团购订单
-  PREORDER = 'PREORDER'     // 预约订单
+  PREORDER = 'PREORDER'     // 预定订单
 }
 ```
 
@@ -508,7 +508,7 @@ async function updateOrderInventoryLockExpiry(order: Order): Promise<void> {
 **过期时间规则**：
 - **现金支付**：30天（1个月）
 - **银行转账**：48小时
-- **微信支付**：根据订单模式确定（常规12小时，特价30分钟，预售48小时）
+- **微信支付**：根据订单模式确定（常规12小时，特价30分钟，预定48小时）
 
 ### 业务规则定义
 ```typescript
@@ -560,7 +560,7 @@ const splitByTypeAndInstance = (items: CartItem[]) => {
   // 按offer_id分组（不同团购活动需要拆分）
   const offerGroups = groupBy(items.filter(item => item.offer_id), 'offer_id');
   
-  // 按preorder_id和交货日期分组（不同预约批次需要拆分）
+  // 按preorder_id和交货日期分组（不同预定批次需要拆分）
   const preorderGroups = groupBy(
     items.filter(item => item.preorder_id), 
     ['preorder_id', 'delivery_date']
@@ -596,7 +596,7 @@ const offerOrders = [
   }
 ];
 
-// 预约订单（按preorder_id + 交货日期拆分）
+// 预定订单（按preorder_id + 交货日期拆分）
 const preorderOrders = [
   {
     mode: 'PREORDER',
@@ -631,7 +631,7 @@ graph TD
     
     H --> I[普通订单 mode=REGULAR]
     H --> J[团购订单 mode=OFFER]
-    H --> K[预约订单 mode=PREORDER]
+    H --> K[预定订单 mode=PREORDER]
     
     I --> L[创建付款记录]
     J --> L
@@ -710,7 +710,7 @@ interface iOrderExpiryCheck {
 ### 过期规则
 - **现金支付**: 承诺支付2周过期，其他不过期
 - **银行转账**: 承诺支付48小时过期，其他固定48小时过期
-- **实时支付**: 使用平台设置（常规12小时、特价30分钟、预约48小时）
+- **实时支付**: 使用平台设置（常规12小时、特价30分钟、预定48小时）
 
 ### 过期处理
 1. 定时任务检测过期订单（正常过期 + 承诺支付过期）
@@ -1029,7 +1029,7 @@ GET /api/admin/orders?mode=OFFER
 # 查询特定团购活动的订单
 GET /api/admin/orders?mode=OFFER&mode_instance_id=123
 
-# 查询预约订单
+# 查询预定订单
 GET /api/admin/orders?mode=PREORDER
 ```
 
@@ -1044,10 +1044,10 @@ A: 每个订单独立处理退款：
 A: 系统采用分层库存管理架构：
 - **普通订单 (REGULAR)**: 直接使用 `products` 表的库存
 - **团购订单 (OFFER)**: 使用 `offer_products` 表的库存（从 `products` 表借用）
-- **预约订单 (PREORDER)**: 使用 `products_preorderable` 表的库存（从 `products` 表借用）
+- **预定订单 (PREORDER)**: 使用 `products_preorderable` 表的库存（从 `products` 表借用）
 
 库存借用机制：
-1. **团购/预约活动创建时**: 从基础产品库存中借用指定数量
+1. **团购/预定活动创建时**: 从基础产品库存中借用指定数量
 2. **订单创建时**: 在对应的库存表中预留数量
 3. **活动结束/订单取消时**: 将剩余库存返还给基础产品库存
 

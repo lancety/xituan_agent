@@ -39,13 +39,13 @@ References:
 
 ---
 
-## 2. CMS “预约产品编辑” / Remark images from S3
+## 2. CMS “预定产品编辑” / Remark images from S3
 
 ### Phenomenon
 - Previously, remark images could be obtained from S3 URLs and used as “备注图片” uploads; after recent improvements this flow started failing.
 
 ### Need clarification
-- **Exact page**: e.g. 预约推广编辑（PreorderPromotesEditor：头图/轮播图） or 订单编辑（OrderEditModal：订单项备注图片） or another?
+- **Exact page**: e.g. 预定活动编辑（PreorderPromotesEditor：头图/轮播图） or 订单编辑（OrderEditModal：订单项备注图片） or another?
 - **Exact operation**: e.g. “已有 S3 路径的图片在编辑页显示/回填” or “从 S3 地址下载后再作为新图片上传”?
 - **Error message**: What exact error (frontend console / network / backend log)?
 

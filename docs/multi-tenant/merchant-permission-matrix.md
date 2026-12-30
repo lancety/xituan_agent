@@ -36,7 +36,7 @@ Permission keys and which merchant roles have them. Source: `xituan_backend/src/
 | **订单支付警报** alert-orders-payments | GET 警报列表、用户警报、承诺支付统计；POST 记录警报、处理过期承诺 | `order:list` |
 | **产品** admin-product / product | 产品/分类/选项/库存 列表、详情、创建、更新、删除、恢复、批量 | `product:create` / `product:update` / `product:delete`（查看可用其一或 order:list 视业务） |
 | **团购** admin-offer | 团购列表、详情、创建、更新、删除、发布、统计、特色图 | 可归入 `product:create`/`product:update`/`product:delete` 或 新增 `offer:*` |
-| **预约** admin-preorder | 预约列表、详情、更新状态、确认时段、统计 | `order:list`；`order:update_status` |
+| **预定** admin-preorder | 预定列表、详情、更新状态、确认时段、统计 | `order:list`；`order:update_status` |
 | **预定商品** admin-products-preorderable | 预定商品 创建、更新、删除、批量 | `product:create` / `product:update` / `product:delete` |
 | **预订单推广** admin-preorder-promotes | 预订单推广 创建、列表、更新、删除、发布 | 可归入 `setting:read`/`setting:write` 或 新增 key |
 | **平台设置（CMS 侧）** platform-setting | GET 设置/缓存状态；PUT 按 category 更新；POST 重新加载 | 读：`setting:read`；写：`setting:write` |

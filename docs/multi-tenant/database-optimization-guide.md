@@ -964,7 +964,7 @@ export class PlatformSettingService {
 - ✅ `order_items` - 订单项表
 - ✅ `carts` - 购物车表
 - ✅ `offers` - 团购表
-- ✅ `preorders` - 预约表
+- ✅ `preorders` - 预定单表
 - ✅ `partners` - 合作伙伴表
 - ✅ `suppliers` - 供应商表
 - ✅ `expenses` - 支出表

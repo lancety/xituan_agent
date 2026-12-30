@@ -66,11 +66,11 @@ Planning document for 商户 layout, header variants, menu-list layout, and deta
 
 - **产品菜单组 (Product menu group):** Includes merchant-defined type/category list; right side shows product list (optionally filtered by type).
 - **团购 (Group-buy):** Menu item “团购”; right side shows this store’s group-buy activity list. Click an activity → activity detail page (no left menu, back nav only).
-- **预约 (Reservation / 预购):** Menu item “预约”; right side shows this store’s reservation/preorder activity list. Click an activity → activity detail page (no left menu, back nav only).
+- **预定 (Reservation / 预购):** Menu item “预定”; right side shows this store’s reservation/preorder activity list. Click an activity → activity detail page (no left menu, back nav only).
 
 **Structure:**
 
-- **Left:** Side menu = 产品菜单组 (with type list) + 团购 + 预约. One item active per page.
+- **Left:** Side menu = 产品菜单组 (with type list) + 团购 + 预定. One item active per page.
 - **Right:** Main content = list for the selected menu (products or activities).
 
 **Navigation:** Click an activity in the list → activity detail (5). Activity detail and product detail pages have **no left menu**, only back navigation.
@@ -126,7 +126,7 @@ Planning document for 商户 layout, header variants, menu-list layout, and deta
 | **商户 Layout** | Consumer-style top bar (theme, locale, 我的/订单/地址/购物车); body: left logo, right 搜索 \| 搜本店. |
 | **商户 Header** | In body: logo + 3 lines (name, type, 备用); right: 店铺首页(if not home), 客服, 关注. |
 | **商户 HeaderMini** | One row: logo, name(→menu home), 客服, 进店; right-aligned on same row. |
-| **商户菜单列表 Layout** | Left: 产品菜单组(含商户类型列表) + 团购 + 预约; right: list. Click 活动 → (5). Activity/product detail pages do not use left menu. |
+| **商户菜单列表 Layout** | Left: 产品菜单组(含商户类型列表) + 团购 + 预定; right: list. Click 活动 → (5). Activity/product detail pages do not use left menu. |
 | **预定/团购详情** | No left menu. Back nav only; main: carousel+info, product list; click product → (6); add to cart = activity + product. |
 | **产品详情** | No left menu. Back nav only. Left col: HeaderMini, gallery, 评价/详情/推荐/相关; right: sticky name, price, ID组, 数量, 加购, 收藏; add to cart by mode + selection. |
 
