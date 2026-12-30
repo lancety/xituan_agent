@@ -1,6 +1,6 @@
 # Planned Work Registry（巡检入口）
 
-Last updated: 2026-12-29（CMS 剩余帮助稿列为 low planned）
+Last updated: 2026-12-30（分销商自提方案已合并后续确认）
 
 **日常巡检：「检查规划」** — 打开本文件；需要细节再进 Entry。
 
@@ -12,7 +12,7 @@ Cursor plan 三桶：草稿 `C:/Users/lance/.cursor/plans/`；待做 / 已完成
 
 | ID | 状态 | 简述 | 目标阶段/触发 | 下一动作 | Entry | Last updated |
 |----|------|------|---------------|----------|-------|--------------|
-| `partner-pickup` | `planned` | 分销商自提：供货自提单走发货单月结；按批自提走订单并向分销商结算服务费 | **high** 最高优先 | 按 plan 做后端、CMS、Site 第一期 | [entry](./entries/2026-12-partner-pickup.md) | 2026-12-29 |
+| `partner-pickup` | `in_progress` | 分销商自提：供货自提单走发货单月结；按批自提走订单并向分销商结算服务费 | **high** 最高优先 | 第一期 CMS、Site、结算和定时任务已在开发环境手动走通；团购自提页面已补测；代码已进 master，未上线。上线前先在生产执行迁移 427、428，之后做微信和两个 App | [entry](./entries/2026-12-partner-pickup.md) | 2026-12-31 |
 | `merchant-ai-assistant` | `planned` | CMS 助手已落地；商家 App 先发打字、按住说话、手动流式，不听唤醒词 | planned | 先发无唤醒词 App；流式打开后听唤醒词后置 | [entry](./entries/2026-12-merchant-ai-assistant.md) | 2026-12-21 |
 | `merchant-enabled-languages` | `planned` | 商户启用语言选择、套餐语言上限、翻译审核后写入 | planned | 从助手计划拆出，单独排期 | [entry](./entries/2026-12-merchant-enabled-languages.md) | 2026-12-18 |
 | `mobile-markdown-body-image-insert` | `planned` | 商家 App 与微信商户正文 Markdown 插图；CMS 与阅读端已落地 | **mid** 主动启动 | 单独做，不接 CMS 裁剪弹窗 | [entry](./entries/2026-11-mobile-markdown-body-image-insert.md) | 2026-11-27 |
