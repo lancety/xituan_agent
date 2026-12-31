@@ -1,6 +1,6 @@
 # Post-Deploy Registry（巡检入口）
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 **日常巡检：「检查 post-deploy」** — 打开本文件，活跃表行数应为 **0** 表示无待收尾部署债务。非 0 则点击 **Entry** 查看 Gate 与勾选清单。
 
@@ -85,7 +85,7 @@ Last updated: 2026-12-30
 |----|------|--------|------|-------|
 | `wechat-c-order-item-list-section` | `planned` | 未落地 | 2026-11-16 仍在用。Phase 1 未在各端部署前不做 Phase N | [entry](./entries/2026-06-wechat-c-order-item-list-section.md) |
 | `sih-format-allowlist-webp-png` | `planned` | N/A | 老 jpg（主要是聊天图）是否还留 SIH jpeg | [entry](./entries/2026-09-sih-format-allowlist-webp-png.md) |
-| `partner-pickup` | `planned` | 未落地 | Phase 1 保留团购旧履约字段、门店旧营业时间文字和 `GET /api/stores`；全客户端改读后再清理 | [entry](./entries/2026-12-partner-pickup.md) |
+| `partner-pickup` | `planned` | 未落地 | Phase 1 保留团购旧履约字段、门店旧营业时间文字和 `GET /api/stores`；全客户端改读后再清理。**上线待办：迁移 427/428、配置 EventBridge `partner-pickup-tick`** | [entry](./entries/2026-12-partner-pickup.md) |
 
 ---
 

@@ -1,6 +1,6 @@
 # 分销商自提 Phase 1 兼容层
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 | 字段 | 值 |
 |------|-----|
@@ -46,6 +46,20 @@ Phase 1 只加新列和新接口，不删旧字段、不改旧建单请求。
 | **WeChat / Customer / Merchant App** | 继续用旧履约字段和旧营业时间文字 |
 | **Backend** | 保留旧字段和 `GET /api/stores` |
 
+## 上线待办
+
+### Pre-deploy
+
+- [ ] 生产库按顺序执行迁移 `1710000000427`、`1710000000428`，再部署 Backend
+
+### 部署 Backend 后
+
+- [ ] **配置生产定时任务 `partner-pickup-tick`（每 10 分钟）**
+  - 在 `xituan_agent/aws-setup/scripts/setup-internal-cron-eventbridge.sh` 的 `JOBS` 加 `"partner-pickup-tick|rate(10 minutes)"`，然后执行脚本。目前脚本里没有这一条。
+  - 要等带自提功能的 Backend 部署后再执行，旧版 Backend 不认识这个任务名。
+  - 漏配的后果：供货自提单截止后不会进入处理中，自提日过后不会完成和扣库存；按批自提的已付款订单不会自动标为已领取。
+  - 验证：EventBridge 里有规则 `xituan-cron-partner-pickup-tick`，且 Backend 日志能看到该任务被调用。
+
 ## 部署后债务（Post-deploy debt）
 
 ### Phase 1 生产确认
@@ -58,7 +72,10 @@ Phase 1 只加新列和新接口，不删旧字段、不改旧建单请求。
 ### Phase N 清理（Gate 通过后）
 
 - [ ] 微信 / 顾客 App / 商户 App 已改读离散日期和结构化营业时间
-- [ ] 删除旧履约字段依赖和旧营业时间文字
+- [ ] Site 和 CMS 也改读结构化营业时间。目前 Site 结算页、CMS 门店列表和编辑、手动开单、订单履约修改仍在读写旧文字
+- [ ] 清理团购旧履约字段 `offers.fulfillment_start_at`、`delivery_days`：先全仓搜索，去掉各端和 Backend（含运费计算、商户面板）的读写，再加迁移删列
+- [ ] 清理门店旧营业时间文字 `store_addresses.business_hours`：先确认各店已填结构化营业时间，再去掉读写，加迁移删列
+- [ ] 删列迁移要等去掉读写的 Backend 部署后再执行
 - [ ] 本 entry → `done`；registry 移至已归档
 
 ## 相关链接
